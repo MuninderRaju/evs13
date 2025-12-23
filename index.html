@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET EVS Mock Test - Part 13 (Advanced)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e0f2f1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #00695c, #4db6ac); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #b2dfdb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #80cbc4; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #00695c; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #e0f2f1; border-color: #00695c; }
+        #submit-btn { width: 100%; padding: 15px; background: #00695c; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #00695c; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-1: EVS Grand Test - Part 13</h1>
+        <p>Advanced Science & Social (6th-8th Level)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #004d40; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #00695c;">Advanced Level Test Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "కాంతి ఒక యానకం నుండి మరొక యానకంలోకి ప్రవేశించినప్పుడు వంగి ప్రయాణించడాన్ని ఏమంటారు? | What is the bending of light when it enters from one medium to another?",
+            options: ["పరావర్తనం | Reflection", "వక్రీభవనం | Refraction", "విక్షేపణం | Dispersion", "వివర్తనం | Diffraction"],
+            correct: 1
+        },
+        {
+            q: "కాంతి వేగం దేనిలో అత్యధికంగా ఉంటుంది? | In which medium is the speed of light highest?",
+            options: ["గాలి | Air", "నీరు | Water", "శూన్యం | Vacuum", "గాజు | Glass"],
+            correct: 2
+        },
+        {
+            q: "ఆహారం వండటానికి ఉపయోగించే 'సోలార్ కుక్కర్'లో ఏ దర్పణాన్ని వాడతారు? | Which mirror is used in a Solar Cooker?",
+            options: ["పుటాకార దర్పణం | Concave Mirror", "కుంభాకార దర్పణం | Convex Mirror", "సమతల దర్పణం | Plane Mirror", "ఏదీ కాదు"],
+            correct: 0
+        },
+        {
+            q: "ద్రవాల సాంద్రతను కొలవడానికి ఉపయోగించే పరికరం? | Instrument used to measure the density of liquids?",
+            options: ["బారోమీటర్", "హైడ్రోమీటర్ | Hydrometer", "లాక్టోమీటర్", "హైగ్రోమీటర్"],
+            correct: 1
+        },
+        {
+            q: "శబ్దం దేనిలో ప్రయాణించదు? | Through which medium does sound NOT travel?",
+            options: ["ఘన పదార్థాలు", "ద్రవ పదార్థాలు", "వాయువులు", "శూన్యం | Vacuum"],
+            correct: 3
+        },
+        {
+            q: "కింది వాటిలో ఏది 'లోహం' (Metal) కాదు? | Which of the following is NOT a metal?",
+            options: ["ఇనుము", "బంగారం", "అయోడిన్ | Iodine", "రాగి"],
+            correct: 2
+        },
+        {
+            q: "విద్యుత్ ప్రవాహాన్ని కొలిచే పరికరం ఏది? | Which instrument is used to measure electric current?",
+            options: ["వోల్ట్ మీటర్", "అమ్మీటర్ | Ammeter", "బారోమీటర్", "గాల్వనోమీటర్"],
+            correct: 1
+        },
+        {
+            q: "మానవ కంటిలో ప్రతిబింబం ఎక్కడ ఏర్పడుతుంది? | Where is the image formed in the human eye?",
+            options: ["కంటి పాప (Pupil)", "రెటినా | Retina", "కనుపాప (Iris)", "కంటి కటకం"],
+            correct: 1
+        },
+        {
+            q: "లోహాలను ఆమ్లంతో చర్య జరిపించినప్పుడు విడుదలయ్యే వాయువు? | Which gas is released when metals react with acids?",
+            options: ["ఆక్సిజన్", "కార్బన్ డయాక్సైడ్", "హైడ్రోజన్ | Hydrogen", "నైట్రోజన్"],
+            correct: 2
+        },
+        {
+            q: "కింది వాటిలో ఏది 'శిలాజ ఇంధనం' (Fossil Fuel) కాదు? | Which of the following is NOT a fossil fuel?",
+            options: ["బొగ్గు | Coal", "పెట్రోలియం | Petroleum", "ప్రకృతి వాయువు | Natural Gas", "కట్టెలు | Wood"],
+            correct: 3
+        },
+        {
+            q: "భారతదేశంలో 'బ్రిటిష్ పాలనకు' పునాది వేసిన యుద్ధం ఏది? | Which battle laid the foundation for British rule in India?",
+            options: ["ప్లాసీ యుద్ధం | Battle of Plassey (1757)", "బక్సర్ యుద్ధం", "పానిపట్ యుద్ధం", "మొదటి స్వాతంత్ర్య సంగ్రామం"],
+            correct: 0
+        },
+        {
+            q: "విజయనగర సామ్రాజ్య స్థాపకులు ఎవరు? | Who were the founders of the Vijayanagara Empire?",
+            options: ["శ్రీకృష్ణదేవరాయలు", "హరిహరరాయలు & బుక్కరాయలు | Harihara & Bukka", "శివాజీ", "అక్బర్"],
+            correct: 1
+        },
+        {
+            q: "భూమి లోపల ఉండే వేడి ద్రవాన్ని ఏమంటారు? | What is the hot liquid inside the Earth called?",
+            options: ["లావా | Lava", "మాగ్మా | Magma", "కోర్", "మెంటల్"],
+            correct: 1
+        },
+        {
+            q: "ప్రపంచంలో అత్యధిక దూరం ప్రవహించే నది ఏది? | Which is the longest river in the world?",
+            options: ["అమెజాన్", "నైలు నది | Nile", "గంగ", "మిసిసిపీ"],
+            correct: 1
+        },
+        {
+            q: "వాతావరణంలోని ఏ పొరలో రేడియో తరంగాలు పరావర్తనం చెందుతాయి? | In which atmospheric layer are radio waves reflected?",
+            options: ["స్ట్రాటో ఆవరణం", "మెసో ఆవరణం", "ధర్మో ఆవరణం (Ionosphere)", "ట్రోపో ఆవరణం"],
+            correct: 2
+        },
+        {
+            q: "సజీవుల మరియు నిర్జీవుల మధ్య వారధి అని వేటిని పిలుస్తారు? | What are called the link between living and non-living?",
+            options: ["బ్యాక్టీరియా", "వైరస్ | Virus", "శిలీంధ్రాలు", "శైవలాలు"],
+            correct: 1
+        },
+        {
+            q: "జీవుల యొక్క నిర్మాణాత్మక మరియు క్రియాత్మక ప్రమాణం ఏది? | What is the structural and functional unit of life?",
+            options: ["అవయవం", "కణజాలం", "కణం | Cell", "కేంద్రకం"],
+            correct: 2
+        },
+        {
+            q: "పెన్సిలిన్ (Penicillin) అనే యాంటీబయోటిక్ ను కనుగొన్నది ఎవరు? | Who discovered the antibiotic Penicillin?",
+            options: ["లూయిస్ పాశ్చర్", "అలెగ్జాండర్ ఫ్లెమింగ్ | Alexander Fleming", "ఎడ్వర్డ్ జెన్నర్", "రాబర్ట్ కోచ్"],
+            correct: 1
+        },
+        {
+            q: "మైక్రోస్కోప్ ను కనుగొన్న శాస్త్రవేత్త? | Who invented the Microscope?",
+            options: ["గెలీలియో", "రాబర్ట్ హుక్", "ఆంటోనీ వాన్ లీవెన్ హక్ | Van Leeuwenhoek", "ఐన్ స్టీన్"],
+            correct: 2
+        },
+        {
+            q: "కింది వాటిలో 'శ్వేత విప్లవం' (White Revolution) పితామహుడు ఎవరు? | Who is the Father of White Revolution?",
+            options: ["స్వామినాథన్", "వర్గీస్ కురియన్ | Verghese Kurien", "నార్మన్ బోర్లాగ్", "పి.వి. నరసింహారావు"],
+            correct: 1
+        },
+        {
+            q: "తెలంగాణలో 'తెలంగాణ సాయుధ పోరాటం' ఎవరికి వ్యతిరేకంగా జరిగింది? | Against whom did the Telangana Armed Struggle take place?",
+            options: ["బ్రిటిష్ వారు", "నిజాం మరియు రజాకార్లు | Nizam & Razakars", "మౌర్యులు", "మరాఠాలు"],
+            correct: 1
+        },
+        {
+            q: "భారత రాజ్యాంగంలో 'పీఠిక'ను (Preamble) ఏమని పిలుస్తారు? | What is the Preamble called in the Indian Constitution?",
+            options: ["గుండెకాయ", "రాజ్యాంగ ఆత్మ | Soul of the Constitution", "పరిచయం", "ముగింపు"],
+            correct: 1
+        },
+        {
+            q: "విద్యుత్ శక్తిని యాంత్రిక శక్తిగా మార్చే పరికరం? | Device that converts electrical energy into mechanical energy?",
+            options: ["డైనమో", "ఎలక్ట్రిక్ మోటార్ | Electric Motor", "జనరేటర్", "బల్బు"],
+            correct: 1
+        },
+        {
+            q: "వజ్రం మెరవడానికి కారణమైన కాంతి ధర్మం? | Optical phenomenon responsible for the brilliance of a diamond?",
+            options: ["వక్రీభవనం", "సంపూర్ణాంతర పరావర్తనం | Total Internal Reflection", "విక్షేపణం", "వివర్తనం"],
+            correct: 1
+        },
+        {
+            q: "మన శరీరంలో అతి చిన్న ఎముక ఎక్కడ ఉంటుంది? | Where is the smallest bone in the human body located?",
+            options: ["వేలు", "చెవి (స్టేప్స్) | Ear (Stapes)", "ముక్కు", "దవడ"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో ఏది 'సార్వత్రిక ద్రావణి' (Universal Solvent)? | Which of the following is the Universal Solvent?",
+            options: ["పాలు", "ఆల్కహాల్", "నీరు | Water", "నూనె"],
+            correct: 2
+        },
+        {
+            q: "సౌర వ్యవస్థలో వలయాలు (Rings) స్పష్టంగా కనిపించే గ్రహం? | Planet with clearly visible rings?",
+            options: ["గురుడు", "శని | Saturn", "యురేనస్", "నెప్ట్యూన్"],
+            correct: 1
+        },
+        {
+            q: "తెలంగాణలో ఉన్న ఏకైక యునెస్కో ప్రపంచ వారసత్వ ప్రదేశం? | The only UNESCO World Heritage site in Telangana?",
+            options: ["చార్మినార్", "గోల్కొండ కోట", "రామప్ప దేవాలయం | Ramappa Temple", "వేయి స్తంభాల గుడి"],
+            correct: 2
+        },
+        {
+            q: "భారతదేశంలో 'అత్యున్నత పౌర పురస్కారం' ఏది? | Which is the highest civilian award in India?",
+            options: ["పద్మ విభూషణ్", "భారత రత్న | Bharat Ratna", "పరమ వీర చక్ర", "జ్ఞానపీఠ అవార్డు"],
+            correct: 1
+        },
+        {
+            q: "జంతు కణంలో ఉండని భాగం ఏది? (Application) | Which part is absent in an animal cell?",
+            options: ["కణ త్వచం", "కేంద్రకం", "కణ కవచం | Cell Wall", "సైటోప్లాజం"],
+            correct: 2
+        }
+    ];
+
+    let timer;
+    let timeLeft = 1800;
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Time Left: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'None' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = () => { renderQuestions(); startTimer(); };
+</script>
+</body>
+</html>
